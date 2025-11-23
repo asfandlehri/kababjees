@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kababjees Style - Food App</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#F97316', /* Tailwind Orange-500 */
+                            dark: '#111827',   /* Tailwind Gray-900 */
+                            card: '#1F2937',   /* Tailwind Gray-800 */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for Slider Transitions */
+        .slider-image {
+            transition: opacity 1s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+        }
+        .slider-image.active {
+            opacity: 1;
+        }
+        
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111827; }
+        ::-webkit-scrollbar-thumb { background: #F97316; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-brand-dark text-white font-sans antialiased">
+
+    <!-- --- NAVBAR --- -->
+    <nav class="fixed w-full z-50 bg-brand-dark/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i class="fas fa-fire text-brand-orange text-3xl"></i>
+                    <span class="font-bold text-2xl tracking-wider">KABAB<span class="text-brand-orange">JEES</span></span>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#" class="hover:text-brand-orange transition px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="#menu" class="text-brand-orange px-3 py-2 rounded-md text-sm font-medium">Menu</a>
+                        <a href="#" class="hover:text-brand-orange transition px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#" class="hover:text-brand-orange transition px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <!-- Cart Icon -->
+                <div class="relative cursor-pointer">
+                    <i class="fas fa-shopping-cart text-xl hover:text-brand-orange transition"></i>
+                    <span class="absolute -top-2 -right-2 bg-brand-orange text-xs w-5 h-5 flex items-center justify-center rounded-full font-bold">2</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- --- HERO SLIDER SECTION --- -->
+    <section class="relative h-[600px] flex items-center justify-center overflow-hidden">
+        <!-- Slider Images -->
+        <div id="slider-container" class="absolute inset-0 z-0">
+            <!-- Images injected via JS or static below -->
+            <img src="https://images.unsplash.com/photo-1544025162-d76690b60943?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" class="slider-image active" alt="Food 1">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" class="slider-image" alt="Food 2">
+            <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" class="slider-image" alt="Food 3">
+        </div>
+
+        <!-- Overlay gradient for readability -->
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-transparent z-10"></div>
+
+        <!-- Hero Text -->
+        <div class="relative z-20 text-center px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 leading-tight">
+                Taste the <span class="text-brand-orange">Tradition</span>
+            </h1>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">Experience the authentic taste of charcoal grilled Saji, spicy Karahi, and freshly baked Naan.</p>
+            <a href="#menu" class="bg-brand-orange hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full transition transform hover:scale-105 shadow-lg shadow-orange-500/30">
+                Order Now
+            </a>
+        </div>
+    </section>
+
+    <!-- --- MENU SECTION (Grid & Filter) --- -->
+    <section id="menu" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold mb-4">Our <span class="text-brand-orange">Menu</span></h2>
+            <div class="w-24 h-1 bg-brand-orange mx-auto rounded"></div>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-4 mb-10" id="filter-container">
+            <button onclick="filterMenu('all')" class="filter-btn active bg-brand-orange text-white px-6 py-2 rounded-full font-semibold border border-brand-orange hover:bg-orange-600 transition">All</button>
+            <button onclick="filterMenu('bbq')" class="filter-btn bg-transparent text-gray-300 px-6 py-2 rounded-full font-semibold border border-gray-600 hover:border-brand-orange hover:text-brand-orange transition">BBQ & Saji</button>
+            <button onclick="filterMenu('karahi')" class="filter-btn bg-transparent text-gray-300 px-6 py-2 rounded-full font-semibold border border-gray-600 hover:border-brand-orange hover:text-brand-orange transition">Karahi</button>
+            <button onclick="filterMenu('fastfood')" class="filter-btn bg-transparent text-gray-300 px-6 py-2 rounded-full font-semibold border border-gray-600 hover:border-brand-orange hover:text-brand-orange transition">Fast Food</button>
+            <button onclick="filterMenu('sides')" class="filter-btn bg-transparent text-gray-300 px-6 py-2 rounded-full font-semibold border border-gray-600 hover:border-brand-orange hover:text-brand-orange transition">Naan & Sides</button>
+        </div>
+
+        <!-- Menu Grid (Responsive: grid-cols-2 md:grid-cols-4) -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            <!-- Items will be injected here by JS -->
+        </div>
+    </section>
+
+    <!-- --- FOOTER --- -->
+    <footer class="bg-black py-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <i class="fas fa-fire text-brand-orange text-2xl"></i>
+                <span class="font-bold text-xl">KABABJEES</span>
+            </div>
+            <p class="text-gray-500 text-sm mb-6">Authentic Pakistani Cuisine delivered to your doorstep.</p>
+            <div class="flex justify-center gap-6 mb-6">
+                <a href="#" class="text-gray-400 hover:text-brand-orange"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-gray-400 hover:text-brand-orange"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-gray-400 hover:text-brand-orange"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="text-gray-600 text-xs">© 2025 Kababjees Clone. Built for Portfolio.</p>
+        </div>
+    </footer>
+
+    <!-- --- FAB (Floating Action Button) --- -->
+    <a href="https://wa.me/1234567890" target="_blank" class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-green-500/40 z-50 transition transform hover:scale-110 animate-bounce-slow">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- --- JAVASCRIPT --- -->
+    <script>
+        // --- DATA: Menu Items Array ---
+        const menuItems = [
+            { id: 1, name: "Chicken Malai Boti", category: "bbq", price: 650, img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500&q=60" },
+            { id: 2, name: "Special Chicken Karahi", category: "karahi", price: 1200, img: "https://images.unsplash.com/photo-1603496987351-f84a3ba5ec85?auto=format&fit=crop&w=500&q=60" },
+            { id: 3, name: "Zinger Burger", category: "fastfood", price: 550, img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=60" },
+            { id: 4, name: "Whole Balochi Saji", category: "bbq", price: 1800, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=60" },
+            { id: 5, name: "Garlic Naan", category: "sides", price: 120, img: "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=500&q=60" },
+            { id: 6, name: "Mutton Karahi", category: "karahi", price: 2200, img: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=500&q=60" },
+            { id: 7, name: "Seekh Kabab", category: "bbq", price: 550, img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=500&q=60" },
+            { id: 8, name: "Masala Fries", category: "sides", price: 250, img: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=500&q=60" },
+        ];
+
+        // --- DOM Elements ---
+        const menuGrid = document.getElementById('menu-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        // --- RENDER FUNCTION ---
+        function renderMenu(items) {
+            menuGrid.innerHTML = items.map(item => `
+                <div class="bg-brand-card rounded-xl overflow-hidden hover:shadow-xl hover:shadow-orange-500/10 transition transform hover:-translate-y-1 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div class="absolute top-3 right-3 bg-brand-orange text-white text-xs font-bold px-2 py-1 rounded">
+                            ${item.category.toUpperCase()}
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold mb-2">${item.name}</h3>
+                        <p class="text-gray-400 text-xs mb-4">Authentic spices, charcoal grilled perfection.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-brand-orange font-bold text-lg">Rs. ${item.price}</span>
+                            <button class="bg-white text-brand-dark hover:bg-brand-orange hover:text-white w-8 h-8 rounded-full flex items-center justify-center transition">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- FILTER LOGIC ---
+        function filterMenu(category) {
+            // Update UI Buttons
+            filterBtns.forEach(btn => {
+                // Reset style
+                btn.classList.remove('bg-brand-orange', 'text-white', 'border-brand-orange');
+                btn.classList.add('bg-transparent', 'text-gray-300', 'border-gray-600');
+                
+                // Set Active Style logic
+                // (Simple check: checking innerText vs category passed is tricky, so relies on click handler context)
+            });
+            
+            // Find the clicked button and style it (simplified approach)
+            const activeBtn = Array.from(filterBtns).find(b => b.textContent.toLowerCase().includes(category === 'all' ? 'all' : category.split('&')[0]));
+            if(activeBtn) {
+                activeBtn.classList.remove('bg-transparent', 'text-gray-300', 'border-gray-600');
+                activeBtn.classList.add('bg-brand-orange', 'text-white', 'border-brand-orange');
+            }
+
+            // Filter Data
+            if (category === 'all') {
+                renderMenu(menuItems);
+            } else {
+                const filtered = menuItems.filter(item => item.category === category);
+                renderMenu(filtered);
+            }
+        }
+
+        // --- SLIDER LOGIC ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slider-image');
+        
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Change slide every 4 seconds
+        setInterval(nextSlide, 4000);
+
+        // --- INITIAL RENDER ---
+        renderMenu(menuItems);
+
+    </script>
+</body>
+</html>
